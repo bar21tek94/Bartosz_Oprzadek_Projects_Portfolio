@@ -1,0 +1,1 @@
+# Bartosz_Oprzadek_Projects_Portfolio
