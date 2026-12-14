@@ -1,0 +1,125 @@
+{
+  "created_utc": "2026-11-16T11:53:46Z",
+  "n_boot": 1000,
+  "block_days": 7,
+  "n_blocks": 13,
+  "mae": {
+    "poisson_glm": {
+      "point": 3.453,
+      "ci95": [
+        3.244,
+        3.634
+      ]
+    },
+    "lightgbm": {
+      "point": 3.229,
+      "ci95": [
+        3.016,
+        3.408
+      ]
+    },
+    "mlp": {
+      "point": 3.311,
+      "ci95": [
+        3.115,
+        3.479
+      ]
+    },
+    "baseline": {
+      "point": 4.428,
+      "ci95": [
+        4.071,
+        4.762
+      ]
+    },
+    "stacking": {
+      "point": 3.294,
+      "ci95": [
+        3.097,
+        3.455
+      ]
+    }
+  },
+  "mae_improvement_vs_baseline_pct": {
+    "poisson_glm": {
+      "point": 22.03,
+      "ci95": [
+        17.7,
+        26.18
+      ],
+      "share_better": 1.0
+    },
+    "lightgbm": {
+      "point": 27.09,
+      "ci95": [
+        23.48,
+        30.56
+      ],
+      "share_better": 1.0
+    },
+    "mlp": {
+      "point": 25.23,
+      "ci95": [
+        20.78,
+        29.6
+      ],
+      "share_better": 1.0
+    },
+    "stacking": {
+      "point": 25.6,
+      "ci95": [
+        21.74,
+        29.25
+      ],
+      "share_better": 1.0
+    }
+  },
+  "stacking_vs_lightgbm_pct": {
+    "point": -2.04,
+    "ci95": [
+      -3.06,
+      -1.18
+    ],
+    "share_better": 0.0
+  },
+  "lightgbm_vs_poisson_glm_pct": {
+    "point": 6.49,
+    "ci95": [
+      4.75,
+      8.23
+    ],
+    "share_better": 1.0
+  },
+  "cost_per_1000_station_hours": {
+    "baseline": {
+      "point": 9555.29,
+      "ci95": [
+        8462.615,
+        10620.363
+      ]
+    },
+    "lightgbm": {
+      "point": 6624.767,
+      "ci95": [
+        6083.869,
+        7134.527
+      ]
+    },
+    "quantile": {
+      "point": 5495.887,
+      "ci95": [
+        5132.396,
+        5796.999
+      ]
+    }
+  },
+  "cost_saving_quantile_vs_mean_pct": {
+    "point": 17.04,
+    "ci95": [
+      14.09,
+      19.3
+    ],
+    "share_better": 1.0
+  },
+  "cost_quantile": 0.75
+}

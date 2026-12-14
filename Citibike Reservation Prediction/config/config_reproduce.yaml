@@ -1,0 +1,9 @@
+# Odtwarzanie wyników na świeżym komputerze: wszystko trafia do osobnych katalogów, a oficjalne wyniki i modele
+# z repozytorium (reports/, models/) zostają nietknięte. Dzięki temu test można "wykonać" ponownie bez naruszania
+# blokady oficjalnej oceny końcowej (reports/test_evaluation_lock.json).
+extends: config.yaml
+
+paths:
+  reports_dir: reports_reproduction
+  figures_dir: reports_reproduction/figures
+  models_dir: models_reproduction

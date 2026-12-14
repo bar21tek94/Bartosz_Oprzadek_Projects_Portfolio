@@ -1,0 +1,34 @@
+feature,mean_abs_shap,group,share_pct
+same_hour_mean_4w,0.64487,historia popytu,36.39
+lag_1,0.29651,historia popytu,16.73
+hour_cos,0.12316,kalendarz,6.95
+lag_2,0.08443,historia popytu,4.76
+hour_of_day,0.0815,kalendarz,4.6
+lag_24,0.0762,historia popytu,4.3
+temp_lag1,0.05117,pogoda,2.89
+roll_mean_24,0.0486,historia popytu,2.74
+roll_mean_6,0.0452,historia popytu,2.55
+precip_lag1,0.04336,pogoda,2.45
+lag_48,0.03941,historia popytu,2.22
+precip_sum_3h,0.03074,pogoda,1.73
+hour_sin,0.02715,kalendarz,1.53
+is_day_off,0.02413,kalendarz,1.36
+day_of_week,0.02254,kalendarz,1.27
+doy_sin,0.02068,kalendarz,1.17
+lag_168,0.01376,historia popytu,0.78
+roll_mean_168,0.01166,historia popytu,0.66
+temp_mean_24h,0.01162,pogoda,0.66
+lng,0.01141,stacja,0.64
+doy_cos,0.01033,kalendarz,0.58
+dist_center_km,0.00863,stacja,0.49
+lag_336,0.00727,historia popytu,0.41
+precip_sum_24h,0.00599,pogoda,0.34
+lat,0.00595,stacja,0.34
+day_of_year,0.00591,kalendarz,0.33
+days_since_first_obs,0.00587,stacja,0.33
+wind_lag1,0.0038,pogoda,0.21
+station_code,0.00348,stacja,0.2
+level_ratio_24_168,0.00337,historia popytu,0.19
+is_holiday,0.00236,kalendarz,0.13
+month,0.00091,kalendarz,0.05
+is_weekend,4e-05,kalendarz,0.0

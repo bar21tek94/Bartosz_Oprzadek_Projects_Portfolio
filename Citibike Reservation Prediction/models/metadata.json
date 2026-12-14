@@ -1,0 +1,92 @@
+{
+  "created_utc": "2026-11-18T12:27:16Z",
+  "model": "lightgbm",
+  "decision_model": "lightgbm_quantile",
+  "quantile": 0.75,
+  "costs": {
+    "under": 3,
+    "over": 1
+  },
+  "hyperparameters": {
+    "colsample_bytree": 1.0,
+    "learning_rate": 0.05,
+    "min_child_samples": 1000,
+    "n_estimators": 800,
+    "num_leaves": 63,
+    "reg_lambda": 0.0,
+    "subsample": 0.7
+  },
+  "hyperparameters_cv_mae": 2.5919,
+  "trained_on": [
+    "train",
+    "valid"
+  ],
+  "training_rows": 1964013,
+  "training_hour_min": "2024-01-01 00:00:00",
+  "training_hour_max": "2025-06-30 23:00:00",
+  "feature_names": [
+    "hour_of_day",
+    "day_of_week",
+    "is_weekend",
+    "month",
+    "day_of_year",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos",
+    "is_holiday",
+    "is_day_off",
+    "lag_1",
+    "lag_2",
+    "lag_24",
+    "lag_48",
+    "lag_168",
+    "lag_336",
+    "roll_mean_6",
+    "roll_mean_24",
+    "roll_mean_168",
+    "same_hour_mean_4w",
+    "level_ratio_24_168",
+    "temp_lag1",
+    "precip_lag1",
+    "wind_lag1",
+    "precip_sum_3h",
+    "precip_sum_24h",
+    "temp_mean_24h",
+    "lat",
+    "lng",
+    "dist_center_km",
+    "days_since_first_obs",
+    "station_code"
+  ],
+  "random_state": 42,
+  "fit_seconds": {
+    "mean_model": 66.9,
+    "quantile_model": 86.9
+  },
+  "model_size_mb": {
+    "mean_model": 5.869,
+    "quantile_model": 4.991
+  },
+  "validation_before_refit": {
+    "mae": 3.2287,
+    "rmse": 4.9116,
+    "bias": -0.1674,
+    "poisson_deviance": 1.8686,
+    "n": 327600
+  },
+  "data_hashes": {
+    "features_parquet_sha256": "ba545bdf33733720cb7f29d34f4f3b51d936c7d243e2c4fc69e580cdf0d25012",
+    "raw_manifest_sha256": "4d3e1c8160ba24d8f59f6fe9ccff91ff2aa4715392499778071ee94f26c1bd1f"
+  },
+  "python": "3.14.5",
+  "packages": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.0",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "joblib": "1.6.0",
+    "pyarrow": "26.0.0"
+  },
+  "config_file": "config.yaml"
+}

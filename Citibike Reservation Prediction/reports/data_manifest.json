@@ -1,0 +1,160 @@
+{
+  "files": {
+    "202401-citibike-tripdata.zip": {
+      "sha256": "0a2e81eacd7bf3890712de8f2a1b56bda985c17d9e61b08acf5e7c7ec9f20eb0",
+      "bytes": 369035302,
+      "url": "https://s3.amazonaws.com/tripdata/202401-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:02:09Z"
+    },
+    "202402-citibike-tripdata.zip": {
+      "sha256": "f0209d02b862ec7422ea251f55626c007c8289adb62230e870ed7da24ef77f05",
+      "bytes": 414712349,
+      "url": "https://s3.amazonaws.com/tripdata/202402-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:02:17Z"
+    },
+    "202403-citibike-tripdata.zip": {
+      "sha256": "d1a58caa37a66bbe6477680f3fba283f6f638475855591a4a2e8b73dc4cf8470",
+      "bytes": 520746126,
+      "url": "https://s3.amazonaws.com/tripdata/202403-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:02:25Z"
+    },
+    "202404-citibike-tripdata.zip": {
+      "sha256": "32b8c4f3677402b8e5981070b288bb88f38fd82c3264d934c1a39c597dc4bed7",
+      "bytes": 629567797,
+      "url": "https://s3.amazonaws.com/tripdata/202404-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:03:03Z"
+    },
+    "202405-citibike-tripdata.zip": {
+      "sha256": "7c557c96b10b12de4391b97963cda166c46dc75a6a2293714c4ba740af740866",
+      "bytes": 809097529,
+      "url": "https://s3.amazonaws.com/tripdata/202405-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:03:50Z"
+    },
+    "202406-citibike-tripdata.zip": {
+      "sha256": "d54f8cb6c953801265448b6835b1aff17ae7cb687caf47fd784b1ff8047df808",
+      "bytes": 936046329,
+      "url": "https://s3.amazonaws.com/tripdata/202406-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:04:45Z"
+    },
+    "202407-citibike-tripdata.zip": {
+      "sha256": "fd5dccd7bd69c499f6d0f78e8b10e91316ff5bfabdf25b7fc0efc3007c27d414",
+      "bytes": 923324464,
+      "url": "https://s3.amazonaws.com/tripdata/202407-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:05:43Z"
+    },
+    "202408-citibike-tripdata.zip": {
+      "sha256": "9d28e1c00036b880ba42a57acecc529427efd95a272221c3e47f9065a3f63a36",
+      "bytes": 900042686,
+      "url": "https://s3.amazonaws.com/tripdata/202408-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:06:43Z"
+    },
+    "202409-citibike-tripdata.zip": {
+      "sha256": "eb1f0c66ab9da721f3f909fc0356c30a236bb79c2b2320977ccd39b2be4f00c8",
+      "bytes": 976527118,
+      "url": "https://s3.amazonaws.com/tripdata/202409-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:07:42Z"
+    },
+    "202410-citibike-tripdata.zip": {
+      "sha256": "44c1fa43aa217dd742f04ebe2ce3b7f533bb27ff01d358bf6d41f83e92a7fbc2",
+      "bytes": 1006602893,
+      "url": "https://s3.amazonaws.com/tripdata/202410-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:08:44Z"
+    },
+    "202411-citibike-tripdata.zip": {
+      "sha256": "92912a6907ea5029907dd6c95d80cbf7cd3560f2da5014ab23dbee1851189a88",
+      "bytes": 724347545,
+      "url": "https://s3.amazonaws.com/tripdata/202411-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:09:36Z"
+    },
+    "202412-citibike-tripdata.zip": {
+      "sha256": "c83f6e01ef4a288a3940ae08373593bd282cbe7dee6e79a854ba993486b0cdeb",
+      "bytes": 450806412,
+      "url": "https://s3.amazonaws.com/tripdata/202412-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:10:11Z"
+    },
+    "202501-citibike-tripdata.zip": {
+      "sha256": "ed3b0138903960afe50386ab44fec8bf52d69474b26f5c0af83e648094aea096",
+      "bytes": 414213312,
+      "url": "https://s3.amazonaws.com/tripdata/202501-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:10:38Z"
+    },
+    "202502-citibike-tripdata.zip": {
+      "sha256": "e4860762fb07561bbda251a20223d996e39c6c2c8bc2592896507bfbaa40ce78",
+      "bytes": 396008433,
+      "url": "https://s3.amazonaws.com/tripdata/202502-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:11:04Z"
+    },
+    "202503-citibike-tripdata.zip": {
+      "sha256": "f5cc8c5a4ed99e719a4a9d72014b3b206ab03c2b23ce05a2af4be6564444833f",
+      "bytes": 618260276,
+      "url": "https://s3.amazonaws.com/tripdata/202503-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:11:39Z"
+    },
+    "202504-citibike-tripdata.zip": {
+      "sha256": "5bda09477bb675e5a481a6f68acd367c2cae48e745a97011ca8a22c0073cece4",
+      "bytes": 727249076,
+      "url": "https://s3.amazonaws.com/tripdata/202504-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:12:22Z"
+    },
+    "202505-citibike-tripdata.zip": {
+      "sha256": "0f5edc46361c4581c614a19cb697271b6f04143f6648b56da8fc18f7310ab103",
+      "bytes": 844446636,
+      "url": "https://s3.amazonaws.com/tripdata/202505-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:13:50Z"
+    },
+    "202506-citibike-tripdata.zip": {
+      "sha256": "fdc15ebc98ddef6ffa6825a71616e2f704def8376590881f91b0109cd2d81f9b",
+      "bytes": 929043436,
+      "url": "https://s3.amazonaws.com/tripdata/202506-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:15:13Z"
+    },
+    "202507-citibike-tripdata.zip": {
+      "sha256": "5c336f33986e229203308f1e177f42d46bce3c6a3a85aac7d412cd7109b3253b",
+      "bytes": 973875638,
+      "url": "https://s3.amazonaws.com/tripdata/202507-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:16:12Z"
+    },
+    "202508-citibike-tripdata.zip": {
+      "sha256": "c15c6f1a3c3084fa03c012a20f88474907cca74119c31e58eb877b753dbc19b1",
+      "bytes": 1000258641,
+      "url": "https://s3.amazonaws.com/tripdata/202508-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:17:14Z"
+    },
+    "202509-citibike-tripdata.zip": {
+      "sha256": "b1721f1f9306daf2ca5aa358efe64c70da7c58cda82ae595692bb2d7cf2d5e46",
+      "bytes": 1032411368,
+      "url": "https://s3.amazonaws.com/tripdata/202509-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:18:19Z"
+    },
+    "202510-citibike-tripdata.zip": {
+      "sha256": "6a8ea3a973ed92caa6129795ff5e0cc758aa9d42c81af579b8f1ebf9f555a6be",
+      "bytes": 924115389,
+      "url": "https://s3.amazonaws.com/tripdata/202510-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:20:06Z"
+    },
+    "202511-citibike-tripdata.zip": {
+      "sha256": "279fc68f6ebc06dec938c7574f843707b2e86c590b3126050672938ad0a8345f",
+      "bytes": 667113932,
+      "url": "https://s3.amazonaws.com/tripdata/202511-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:20:55Z"
+    },
+    "202512-citibike-tripdata.zip": {
+      "sha256": "504448a1cd0b8a4630da880a861bc73bbd4d88fad59a66f18ec23a84e5747f45",
+      "bytes": 407790791,
+      "url": "https://s3.amazonaws.com/tripdata/202512-citibike-tripdata.zip",
+      "registered_utc": "2026-11-05T09:21:33Z"
+    },
+    "weather_open_meteo.json": {
+      "sha256": "570e27916866de27850022420ca80839879b933bb0e5fc4c0f573f2c462b9132",
+      "bytes": 72551,
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.7128&longitude=-74.006&start_date=2024-01-01&end_date=2025-12-31&hourly=temperature_2m%2Cprecipitation%2Cwind_speed_10m&timezone=America%2FNew_York",
+      "registered_utc": "2026-11-05T09:40:07Z"
+    },
+    "weather_open_meteo_2024-01-01_2025-12-31.json": {
+      "sha256": "731714322d3bc6176365a2502c9dd560993f3f2695318797cdeadc593c258823",
+      "bytes": 583435,
+      "url": "https://archive-api.open-meteo.com/v1/archive?latitude=40.7128&longitude=-74.006&start_date=2024-01-01&end_date=2025-12-31&hourly=temperature_2m%2Cprecipitation%2Cwind_speed_10m&timezone=America%2FNew_York",
+      "registered_utc": "2026-11-10T13:16:25Z"
+    }
+  }
+}

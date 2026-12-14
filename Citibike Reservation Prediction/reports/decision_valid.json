@@ -1,0 +1,87 @@
+{
+  "created_utc": "2026-11-16T11:47:45Z",
+  "main_ratio": 3.0,
+  "main_quantile": 0.75,
+  "opis": "Koszt = (zaniżenie x proporcja + zawyżenie x 1), średnio na 1000 godzin stacji, zbiór walidacyjny.",
+  "by_ratio": {
+    "2": {
+      "quantile": 0.6667,
+      "cost_per_1000_baseline": 6991.8,
+      "cost_per_1000_mean_model": 4926.7,
+      "cost_per_1000_quantile_model": 4604.9,
+      "saving_quantile_vs_mean_pct": 6.53,
+      "coverage_quantile_model": 0.6633,
+      "coverage_mean_model": 0.5608,
+      "pinball_quantile_model": 1.535,
+      "pinball_mean_model": 1.6422,
+      "mean_forecast_quantile_model": 12.084,
+      "mean_forecast_mean_model": 10.683
+    },
+    "3": {
+      "quantile": 0.75,
+      "cost_per_1000_baseline": 9555.3,
+      "cost_per_1000_mean_model": 6624.8,
+      "cost_per_1000_quantile_model": 5495.9,
+      "saving_quantile_vs_mean_pct": 17.04,
+      "coverage_quantile_model": 0.7407,
+      "coverage_mean_model": 0.5608,
+      "pinball_quantile_model": 1.374,
+      "pinball_mean_model": 1.6562,
+      "mean_forecast_quantile_model": 13.066,
+      "mean_forecast_mean_model": 10.683
+    },
+    "5": {
+      "quantile": 0.8333,
+      "cost_per_1000_baseline": 14682.3,
+      "cost_per_1000_mean_model": 10020.9,
+      "cost_per_1000_quantile_model": 6677.6,
+      "saving_quantile_vs_mean_pct": 33.36,
+      "coverage_quantile_model": 0.8316,
+      "coverage_mean_model": 0.5608,
+      "pinball_quantile_model": 1.1129,
+      "pinball_mean_model": 1.6701,
+      "mean_forecast_quantile_model": 14.492,
+      "mean_forecast_mean_model": 10.683
+    },
+    "10": {
+      "quantile": 0.9091,
+      "cost_per_1000_baseline": 27499.8,
+      "cost_per_1000_mean_model": 18511.1,
+      "cost_per_1000_quantile_model": 8408.1,
+      "saving_quantile_vs_mean_pct": 54.58,
+      "coverage_quantile_model": 0.9008,
+      "coverage_mean_model": 0.5608,
+      "pinball_quantile_model": 0.7644,
+      "pinball_mean_model": 1.6828,
+      "mean_forecast_quantile_model": 16.109,
+      "mean_forecast_mean_model": 10.683
+    }
+  },
+  "by_segment_main_ratio": {
+    "typ dnia: dzień roboczy": {
+      "coverage_quantile_model": 0.7378,
+      "cost_per_1000_mean_model": 6662.1,
+      "cost_per_1000_quantile_model": 5484.8
+    },
+    "typ dnia: dzień wolny": {
+      "coverage_quantile_model": 0.7474,
+      "cost_per_1000_mean_model": 6540.8,
+      "cost_per_1000_quantile_model": 5520.8
+    },
+    "pora doby: pozostałe godziny": {
+      "coverage_quantile_model": 0.7413,
+      "cost_per_1000_mean_model": 5373.5,
+      "cost_per_1000_quantile_model": 4519.4
+    },
+    "pora doby: szczyt popołudniowy": {
+      "coverage_quantile_model": 0.7424,
+      "cost_per_1000_mean_model": 11245.3,
+      "cost_per_1000_quantile_model": 9098.3
+    },
+    "pora doby: szczyt poranny": {
+      "coverage_quantile_model": 0.7353,
+      "cost_per_1000_mean_model": 7554.5,
+      "cost_per_1000_quantile_model": 6225.9
+    }
+  }
+}

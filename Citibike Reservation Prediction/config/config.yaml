@@ -1,0 +1,132 @@
+# =============================================================================
+# Konfiguracja projektu: wszystkie parametry w jednym miejscu (zero hardcodowania w kodzie).
+# Ścieżki są względne wobec katalogu głównego repozytorium.
+# Reguły decyzyjne zapisujemy Z GÓRY, zanim zobaczymy wyniki. Po zobaczeniu wyniku na teście
+# niczego tu nie zmieniamy.
+# =============================================================================
+
+project:
+  name: citibike-demand-forecast
+  random_state: 42                  # jedno ziarno dla całego projektu
+
+paths:
+  raw_dir: data/raw                 # archiwa zip z Citi Bike i surowa pogoda (nie edytujemy, poza gitem)
+  interim_dir: data/interim         # agregaty miesięczne (stacja x godzina)
+  processed_dir: data/processed     # panel stacja x godzina z kolumną split
+  external_dir: data/external       # pogoda i święta po przetworzeniu
+  reports_dir: reports
+  figures_dir: reports/figures
+  models_dir: models
+  logs_dir: logs
+
+data:
+  # Citi Bike System Data. Warunki: https://citibikenyc.com/data-sharing-policy
+  # Dane NIE trafiają do repozytorium (zakaz publikacji jako samodzielny zbiór).
+  base_url: https://s3.amazonaws.com/tripdata
+  file_pattern: "{month}-citibike-tripdata.zip"     # pliki JC-* (Jersey City) pomijamy
+  months: {start: "2024-01", end: "2025-12"}
+  chunksize: 500000                 # wiersze CSV czytane naraz (oszczędność pamięci)
+  timezone: America/New_York        # czas w plikach to czas lokalny
+  min_rows: 5000                    # wymóg rubryki
+  min_features: 8                   # wymóg rubryki (liczone po inżynierii cech)
+  target: departures                # liczba odjazdów ze stacji w danej godzinie
+  # Podział chronologiczny: ostatni dzień zbioru (całe doby w jednym zbiorze).
+  split:
+    train_end: "2025-03-31"
+    valid_end: "2025-06-30"         # test = wszystko po tej dacie
+  stations:
+    top_n: 150                      # najruchliwsze stacje, wybór WYŁĄCZNIE z okresu treningowego
+    min_history_days: 90            # stacja musi mieć co najmniej tyle dni historii przed końcem train
+    edge_days: 7                    # pierwszy/ostatni przejazd bliżej brzegu danych niż tyle dni: okno sięga do brzegu
+
+weather:
+  # Open-Meteo Historical Weather API (sprawdź aktualne warunki i atrybucję na open-meteo.com)
+  api_url: https://archive-api.open-meteo.com/v1/archive
+  latitude: 40.7128
+  longitude: -74.0060
+  hourly: [temperature_2m, precipitation, wind_speed_10m]
+  raw_file: weather_open_meteo.json
+
+holidays:
+  country: US
+  subdiv: NY
+
+
+features:
+  # Wszystkie cechy liczone są WYŁĄCZNIE z przeszłości względem prognozowanej godziny t.
+  lags: [1, 2, 24, 48, 168, 336]        # popyt sprzed N godzin (168 h = ta sama godzina tydzień temu)
+  rolling_windows: [6, 24, 168]         # średnia z ostatnich N godzin (bez bieżącej)
+  ratio_windows: [24, 168]              # cecha względna: poziom ostatniej doby do poziomu ostatniego tygodnia
+  same_hour_weeks: 4                    # średnia z tej samej godziny w ostatnich N tygodniach
+  use_current_weather: false            # false = tylko pogoda z przeszłości; true = "idealna prognoza" (eksperyment)
+  city_center: {lat: 40.758, lng: -73.9855}   # Times Square: do cechy odległości od centrum
+
+
+modeling:
+  # Reguły ustalone Z GÓRY, przed zobaczeniem jakiegokolwiek wyniku modelu. Po wyniku na teście ich nie zmieniamy.
+  selection:
+    metric: mae                       # model wybieramy po najniższym MAE na zbiorze walidacyjnym
+    tie_tolerance: 0.01               # różnica poniżej 1% względem najlepszego = remis, wygrywa prostszy model
+    complexity_order: [poisson_glm, lightgbm, mlp]   # od najprostszego do najbardziej złożonego
+  costs: {under: 3, over: 1}          # zaniżenie prognozy (pusta stacja) 3x droższe niż zawyżenie => kwantyl 0,75
+  n_jobs: -1                          # liczba wątków (-1 = wszystkie rdzenie)
+  cv:                                 # walidacja krzyżowa w czasie WEWNĄTRZ zbioru treningowego (okna rozszerzające się)
+    n_splits: 3
+    val_days: 61
+  tuning:
+    sample_frac: 0.15                 # tylko na czas tuningu: losowy ułamek wierszy treningowych w każdym foldzie
+    n_trials: {poisson_glm: 5, lightgbm: 12, mlp: 4}
+    search_space:
+      poisson_glm:
+        alpha: [0.0, 0.0001, 0.001, 0.01, 0.1]
+      lightgbm:
+        n_estimators: [200, 400, 800]
+        learning_rate: [0.05]
+        num_leaves: [31, 63, 127]
+        min_child_samples: [50, 200, 1000]
+        subsample: [0.7, 0.9, 1.0]
+        colsample_bytree: [0.6, 0.8, 1.0]
+        reg_lambda: [0.0, 1.0, 10.0]
+      mlp:
+        hidden_layer_sizes: [[32], [64, 32], [128, 64]]
+        alpha: [0.00001, 0.0001, 0.001]
+        learning_rate_init: [0.001, 0.003]
+        max_iter: [12]
+        batch_size: [2048]
+
+
+stacking:
+  oof_sample_frac: 1.0                # ułamek wierszy treningowych w każdym foldzie przy budowie prognoz out-of-fold
+
+decision:
+  sensitivity_ratios: [2, 3, 5, 10]   # proporcje kosztu zaniżenia do zawyżenia, dla których sprawdzamy wynik
+
+explain:
+  sample_size: 15000                  # liczba wierszy walidacyjnych, dla których liczymy wartości SHAP
+
+uncertainty:
+  n_boot: 1000                        # liczba powtórzeń bootstrapu
+  block_days: 7                       # długość bloku (dni): losujemy całe tygodnie, bo sąsiednie godziny są skorelowane
+
+
+final:
+  # Decyzja zapisana PRZED użyciem zbioru testowego, wynik reguły z modeling.selection (reports/stacking.json).
+  model: lightgbm                     # model prognozy średniej (stacking odrzucony: gorszy o 2,0% na walidacji)
+  decision_model: lightgbm_quantile   # prognoza kwantylowa do decyzji (kwantyl z modeling.costs, q = 0,75)
+  refit_on: [train, valid]            # model końcowy dopasowujemy od nowa na train + valid
+  hyperparameters_from: tuning        # te same hiperparametry co w strojeniu (bez zmian po wyniku na teście)
+
+
+monitoring:
+  # Monitoring po wdrożeniu: dryf cech testem Kolmogorowa-Smirnowa (KS) i spadek jakości modelu.
+  features: [lag_1, lag_24, lag_168, roll_mean_24, roll_mean_168, same_hour_mean_4w, level_ratio_24_168, temp_lag1, temp_mean_24h, precip_sum_24h, wind_lag1]
+  current_from: "2025-07-01"          # od tej daty traktujemy dane jako "nowe" (po wdrożeniu)
+  ks_stat_threshold: 0.10             # umiarkowany dryf cechy: statystyka KS (największa różnica dystrybuant) powyżej progu
+  strong_ks_stat_threshold: 0.25      # SILNY dryf cechy (podstawa alarmu)
+  ks_p_threshold: 0.01                # ... i jednocześnie p-wartość jest mniejsza (przy milionach wierszy samo p jest zawsze małe)
+  min_flagged_features: 3             # miesiąc ma "uwagę" (umiarkowany dryf) albo alarm (silny dryf), gdy co najmniej tyle cech przekracza progi
+  max_sample: 200000                  # do testu KS losujemy co najwyżej tyle wierszy z każdej strony
+  performance:
+    max_standardized_mae_increase: 0.25   # alarm, gdy MAE/sqrt(średni popyt) wzrośnie o ponad 25% względem walidacji
+    min_improvement_vs_baseline_pct: 10   # alarm, gdy przewaga nad baseline'em spadnie poniżej 10%
+  retrain_after_consecutive_alert_months: 2   # tyle kolejnych miesięcy z alarmem = rekomendacja retreningu

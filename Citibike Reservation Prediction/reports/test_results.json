@@ -1,0 +1,387 @@
+{
+  "created_utc": "2026-11-18T12:30:47Z",
+  "forced_repeat": false,
+  "test_rows": 653875,
+  "test_period": [
+    "2025-07-01 00:00:00",
+    "2025-12-31 23:00:00"
+  ],
+  "n_blocks": 27,
+  "model_metadata": {
+    "created_utc": "2026-11-18T12:27:16Z",
+    "hyperparameters": {
+      "colsample_bytree": 1.0,
+      "learning_rate": 0.05,
+      "min_child_samples": 1000,
+      "n_estimators": 800,
+      "num_leaves": 63,
+      "reg_lambda": 0.0,
+      "subsample": 0.7
+    },
+    "trained_on": [
+      "train",
+      "valid"
+    ],
+    "training_hour_max": "2025-06-30 23:00:00",
+    "quantile": 0.75
+  },
+  "headline": {
+    "model": {
+      "mae": 3.1162,
+      "rmse": 4.8353,
+      "bias": -0.1285,
+      "poisson_deviance": 1.7839,
+      "n": 653875,
+      "mae_ci95": [
+        2.855,
+        3.347
+      ]
+    },
+    "baseline": {
+      "name": "srednia_z_tej_samej_godziny (same_hour_mean_4w)",
+      "mae": 4.1734,
+      "rmse": 6.626,
+      "bias": 0.7296,
+      "poisson_deviance": 3.2662,
+      "n": 653875,
+      "mae_ci95": [
+        3.962,
+        4.429
+      ]
+    },
+    "improvement_vs_baseline_pct": {
+      "point": 25.33,
+      "ci95": [
+        19.76,
+        31.42
+      ],
+      "share_better": 1.0
+    }
+  },
+  "all_baselines_on_test": {
+    "ostatnia_godzina (lag_1)": {
+      "mae": 4.8391,
+      "rmse": 7.7051,
+      "bias": -0.0003,
+      "poisson_deviance": 4.5898,
+      "n": 653875
+    },
+    "ta_sama_godzina_tydzien_temu (lag_168)": {
+      "mae": 4.8519,
+      "rmse": 7.7409,
+      "bias": 0.3771,
+      "poisson_deviance": 5.6372,
+      "n": 653875
+    },
+    "srednia_z_tej_samej_godziny (same_hour_mean_4w)": {
+      "mae": 4.1734,
+      "rmse": 6.626,
+      "bias": 0.7296,
+      "poisson_deviance": 3.2662,
+      "n": 653875
+    },
+    "profil_historyczny (train)": {
+      "mae": 4.8947,
+      "rmse": 7.6959,
+      "bias": -1.489,
+      "poisson_deviance": 4.2004,
+      "n": 653875
+    }
+  },
+  "decision": {
+    "ratio": 3.0,
+    "quantile": 0.75,
+    "cost_per_1000_station_hours": {
+      "baseline": {
+        "point": 7617.268,
+        "ci95": [
+          6914.736,
+          8328.562
+        ]
+      },
+      "mean_model": {
+        "point": 6360.982,
+        "ci95": [
+          5886.111,
+          6768.009
+        ]
+      },
+      "quantile_model": {
+        "point": 5287.69,
+        "ci95": [
+          4860.353,
+          5661.331
+        ]
+      }
+    },
+    "saving_quantile_vs_mean_pct": {
+      "point": 16.87,
+      "ci95": [
+        13.71,
+        19.6
+      ],
+      "share_better": 1.0
+    },
+    "saving_quantile_vs_baseline_pct": {
+      "point": 30.58,
+      "ci95": [
+        27.05,
+        33.64
+      ],
+      "share_better": 1.0
+    },
+    "coverage_quantile_model": 0.7484,
+    "pinball_quantile_model": 1.3219,
+    "asymmetric_cost_check_per_1000": 5287.7
+  },
+  "segments": {
+    "typ dnia": [
+      {
+        "seg": "dzień roboczy",
+        "n": 444359,
+        "mae_model": 3.1617,
+        "mae_baseline": 4.0175,
+        "bias_model": -0.1644,
+        "mean_demand": 11.362,
+        "improvement_pct": 21.3016
+      },
+      {
+        "seg": "dzień wolny",
+        "n": 209516,
+        "mae_model": 3.0198,
+        "mae_baseline": 4.5042,
+        "bias_model": -0.0525,
+        "mean_demand": 9.5694,
+        "improvement_pct": 32.9548
+      }
+    ],
+    "pora doby": [
+      {
+        "seg": "pozostałe godziny",
+        "n": 463124,
+        "mae_model": 2.5431,
+        "mae_baseline": 3.2995,
+        "bias_model": -0.0408,
+        "mean_demand": 7.8594,
+        "improvement_pct": 22.9236
+      },
+      {
+        "seg": "szczyt popołudniowy",
+        "n": 108994,
+        "mae_model": 5.1343,
+        "mae_baseline": 7.286,
+        "bias_model": -0.3748,
+        "mean_demand": 21.3354,
+        "improvement_pct": 29.5325
+      },
+      {
+        "seg": "szczyt poranny",
+        "n": 81757,
+        "mae_model": 3.6723,
+        "mae_baseline": 4.9743,
+        "bias_model": -0.2973,
+        "mean_demand": 13.3128,
+        "improvement_pct": 26.1756
+      }
+    ],
+    "miesiąc": [
+      {
+        "seg": "2025-07",
+        "n": 111008,
+        "mae_model": 3.541,
+        "mae_baseline": 4.3212,
+        "bias_model": 0.186,
+        "mean_demand": 12.3631,
+        "improvement_pct": 18.0543
+      },
+      {
+        "seg": "2025-08",
+        "n": 110856,
+        "mae_model": 3.5689,
+        "mae_baseline": 4.0936,
+        "bias_model": 0.7332,
+        "mean_demand": 12.6613,
+        "improvement_pct": 12.8175
+      },
+      {
+        "seg": "2025-09",
+        "n": 107280,
+        "mae_model": 3.5777,
+        "mae_baseline": 4.5523,
+        "bias_model": -0.1354,
+        "mean_demand": 13.6466,
+        "improvement_pct": 21.4087
+      },
+      {
+        "seg": "2025-10",
+        "n": 110456,
+        "mae_model": 3.2309,
+        "mae_baseline": 4.4614,
+        "bias_model": -0.4289,
+        "mean_demand": 11.8159,
+        "improvement_pct": 27.5793
+      },
+      {
+        "seg": "2025-11",
+        "n": 105797,
+        "mae_model": 2.7766,
+        "mae_baseline": 4.3264,
+        "bias_model": -0.781,
+        "mean_demand": 8.8097,
+        "improvement_pct": 35.8225
+      },
+      {
+        "seg": "2025-12",
+        "n": 108478,
+        "mae_model": 1.977,
+        "mae_baseline": 3.2867,
+        "bias_model": -0.3821,
+        "mean_demand": 5.3148,
+        "improvement_pct": 39.8484
+      }
+    ],
+    "opady": [
+      {
+        "seg": "deszcz",
+        "n": 48697,
+        "mae_model": 2.914,
+        "mae_baseline": 5.6037,
+        "bias_model": 0.3259,
+        "mean_demand": 7.1818,
+        "improvement_pct": 47.9994
+      },
+      {
+        "seg": "pozostałe",
+        "n": 67175,
+        "mae_model": 3.4469,
+        "mae_baseline": 4.9958,
+        "bias_model": 0.0563,
+        "mean_demand": 11.1974,
+        "improvement_pct": 31.0027
+      },
+      {
+        "seg": "sucho",
+        "n": 538003,
+        "mae_model": 3.0932,
+        "mae_baseline": 3.9413,
+        "bias_model": -0.1927,
+        "mean_demand": 11.0628,
+        "improvement_pct": 21.5167
+      }
+    ]
+  },
+  "stations": {
+    "n_stations": 150,
+    "share_beating_baseline": 1.0,
+    "improvement_pct_quantiles": {
+      "p10": 18.91,
+      "median": 23.33,
+      "p90": 33.71
+    },
+    "worst_by_mae": [
+      {
+        "station_id": "6492.08",
+        "n": 4415,
+        "mae_model": 4.687,
+        "mae_baseline": 5.852,
+        "mean_demand": 17.273,
+        "improvement_pct": 19.906
+      },
+      {
+        "station_id": "6140.05",
+        "n": 4415,
+        "mae_model": 4.518,
+        "mae_baseline": 5.894,
+        "mean_demand": 20.85,
+        "improvement_pct": 23.349
+      },
+      {
+        "station_id": "6331.01",
+        "n": 4415,
+        "mae_model": 4.481,
+        "mae_baseline": 5.799,
+        "mean_demand": 17.387,
+        "improvement_pct": 22.728
+      },
+      {
+        "station_id": "6876.04",
+        "n": 4415,
+        "mae_model": 4.451,
+        "mae_baseline": 6.819,
+        "mean_demand": 14.579,
+        "improvement_pct": 34.727
+      },
+      {
+        "station_id": "5788.13",
+        "n": 4415,
+        "mae_model": 4.421,
+        "mae_baseline": 6.261,
+        "mean_demand": 18.991,
+        "improvement_pct": 29.387
+      }
+    ],
+    "worse_than_baseline": []
+  },
+  "calibration_mean_forecast": [
+    {
+      "decile": 0,
+      "mean_prediction": 0.293,
+      "mean_actual": 0.273
+    },
+    {
+      "decile": 1,
+      "mean_prediction": 0.989,
+      "mean_actual": 0.987
+    },
+    {
+      "decile": 2,
+      "mean_prediction": 2.292,
+      "mean_actual": 2.282
+    },
+    {
+      "decile": 3,
+      "mean_prediction": 4.365,
+      "mean_actual": 4.415
+    },
+    {
+      "decile": 4,
+      "mean_prediction": 6.938,
+      "mean_actual": 7.098
+    },
+    {
+      "decile": 5,
+      "mean_prediction": 9.663,
+      "mean_actual": 9.884
+    },
+    {
+      "decile": 6,
+      "mean_prediction": 12.438,
+      "mean_actual": 12.685
+    },
+    {
+      "decile": 7,
+      "mean_prediction": 15.696,
+      "mean_actual": 15.957
+    },
+    {
+      "decile": 8,
+      "mean_prediction": 20.384,
+      "mean_actual": 20.609
+    },
+    {
+      "decile": 9,
+      "mean_prediction": 33.531,
+      "mean_actual": 33.685
+    }
+  ],
+  "validation_reference": {
+    "valid_metrics_before_refit": {
+      "mae": 3.2287,
+      "rmse": 4.9116,
+      "bias": -0.1674,
+      "poisson_deviance": 1.8686,
+      "n": 327600
+    },
+    "baseline_valid_mae": 4.4283
+  }
+}

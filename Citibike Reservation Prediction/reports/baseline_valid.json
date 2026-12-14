@@ -1,0 +1,39 @@
+{
+  "zbior_oceny": "valid",
+  "metryka_wyboru": "mae",
+  "najlepszy_baseline": "srednia_z_tej_samej_godziny (same_hour_mean_4w)",
+  "wyniki": {
+    "ostatnia_godzina (lag_1)": {
+      "mae": 4.8977,
+      "rmse": 7.595,
+      "bias": -0.002,
+      "poisson_deviance": 4.6347,
+      "n": 327600,
+      "uzupelniono_profilem": 0
+    },
+    "ta_sama_godzina_tydzien_temu (lag_168)": {
+      "mae": 5.2487,
+      "rmse": 8.3628,
+      "bias": -0.2655,
+      "poisson_deviance": 6.2878,
+      "n": 327600,
+      "uzupelniono_profilem": 0
+    },
+    "srednia_z_tej_samej_godziny (same_hour_mean_4w)": {
+      "mae": 4.4283,
+      "rmse": 6.9528,
+      "bias": -0.6987,
+      "poisson_deviance": 3.5828,
+      "n": 327600,
+      "uzupelniono_profilem": 0
+    },
+    "profil_historyczny (train)": {
+      "mae": 4.5022,
+      "rmse": 7.0689,
+      "bias": -1.8474,
+      "poisson_deviance": 3.6396,
+      "n": 327600,
+      "uzupelniono_profilem": 0
+    }
+  }
+}

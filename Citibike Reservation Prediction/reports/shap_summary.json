@@ -1,0 +1,54 @@
+{
+  "created_utc": "2026-11-16T11:49:20Z",
+  "sample_rows": 15000,
+  "base_value_log": 1.5045,
+  "additivity_max_error": 3.907985046680551e-14,
+  "importance_share_by_group_pct": {
+    "historia popytu": 71.7,
+    "kalendarz": 18.0,
+    "pogoda": 8.3,
+    "stacja": 2.0
+  },
+  "top_features": [
+    {
+      "feature": "same_hour_mean_4w",
+      "share_pct": 36.39
+    },
+    {
+      "feature": "lag_1",
+      "share_pct": 16.73
+    },
+    {
+      "feature": "hour_cos",
+      "share_pct": 6.95
+    },
+    {
+      "feature": "lag_2",
+      "share_pct": 4.76
+    },
+    {
+      "feature": "hour_of_day",
+      "share_pct": 4.6
+    },
+    {
+      "feature": "lag_24",
+      "share_pct": 4.3
+    },
+    {
+      "feature": "temp_lag1",
+      "share_pct": 2.89
+    },
+    {
+      "feature": "roll_mean_24",
+      "share_pct": 2.74
+    },
+    {
+      "feature": "roll_mean_6",
+      "share_pct": 2.55
+    },
+    {
+      "feature": "precip_lag1",
+      "share_pct": 2.45
+    }
+  ]
+}

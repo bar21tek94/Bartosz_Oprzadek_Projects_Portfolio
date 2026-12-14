@@ -1,0 +1,19 @@
+# Szybki przebieg próbny: 3 miesiące, 20 stacji, osobne katalogi (nie nadpisuje pełnych wyników).
+# Uruchomienie: python -m src.prepare_data --config config/config_smoke.yaml
+extends: config.yaml
+
+paths:
+  interim_dir: data/smoke_interim
+  processed_dir: data/smoke_processed
+  external_dir: data/smoke_external
+  reports_dir: reports_smoke
+  figures_dir: reports_smoke/figures
+
+data:
+  months: {start: "2024-01", end: "2024-03"}
+  split:
+    train_end: "2024-02-15"
+    valid_end: "2024-03-01"
+  stations:
+    top_n: 20
+    min_history_days: 14

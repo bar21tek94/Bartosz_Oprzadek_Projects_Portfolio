@@ -1,0 +1,94 @@
+{
+  "created_utc": "2026-11-13T14:11:04Z",
+  "rule": {
+    "metric": "mae",
+    "tie_tolerance": 0.01,
+    "complexity_order": [
+      "poisson_glm",
+      "lightgbm",
+      "mlp"
+    ],
+    "opis": "Najniższy MAE na walidacji. Różnica mniejsza niż tie_tolerance względem najlepszego = remis, wygrywa prostszy model."
+  },
+  "baseline": {
+    "name": "srednia_z_tej_samej_godziny (same_hour_mean_4w)",
+    "valid_mae": 4.4283
+  },
+  "candidates": {
+    "poisson_glm": {
+      "params": {
+        "alpha": 0.01
+      },
+      "cv_mae_mean": 2.7422,
+      "cv_mae_std": 0.5139,
+      "trial_id": "232f723922",
+      "n_trials": 5,
+      "valid": {
+        "mae": 3.4526,
+        "rmse": 5.2153,
+        "bias": 0.1964,
+        "poisson_deviance": 2.1088,
+        "n": 327600
+      },
+      "fit_seconds": 19.2,
+      "predict_seconds_per_100k_rows": 0.109,
+      "model_size_mb": 0.011,
+      "improvement_vs_baseline_pct": 22.03
+    },
+    "lightgbm": {
+      "params": {
+        "colsample_bytree": 1.0,
+        "learning_rate": 0.05,
+        "min_child_samples": 1000,
+        "n_estimators": 800,
+        "num_leaves": 63,
+        "reg_lambda": 0.0,
+        "subsample": 0.7
+      },
+      "cv_mae_mean": 2.5919,
+      "cv_mae_std": 0.473,
+      "trial_id": "ddf6234e44",
+      "n_trials": 12,
+      "valid": {
+        "mae": 3.2287,
+        "rmse": 4.9116,
+        "bias": -0.1674,
+        "poisson_deviance": 1.8686,
+        "n": 327600
+      },
+      "fit_seconds": 45.4,
+      "predict_seconds_per_100k_rows": 1.986,
+      "model_size_mb": 5.855,
+      "improvement_vs_baseline_pct": 27.09
+    },
+    "mlp": {
+      "params": {
+        "alpha": 0.0001,
+        "batch_size": 2048,
+        "hidden_layer_sizes": [
+          128,
+          64
+        ],
+        "learning_rate_init": 0.003,
+        "max_iter": 12
+      },
+      "cv_mae_mean": 2.6644,
+      "cv_mae_std": 0.4447,
+      "trial_id": "a4e4183a45",
+      "n_trials": 4,
+      "valid": {
+        "mae": 3.3112,
+        "rmse": 5.0423,
+        "bias": -0.1858,
+        "poisson_deviance": 1.98,
+        "n": 327600
+      },
+      "fit_seconds": 108.9,
+      "predict_seconds_per_100k_rows": 0.167,
+      "model_size_mb": 0.548,
+      "improvement_vs_baseline_pct": 25.23
+    }
+  },
+  "selected": "lightgbm",
+  "beats_baseline": true
+}

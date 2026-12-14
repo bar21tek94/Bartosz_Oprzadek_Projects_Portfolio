@@ -1,0 +1,59 @@
+# --- sekrety: NIGDY do repozytorium ---
+.env
+.env.*
+.streamlit/secrets.toml
+
+# --- dane: polityka Citi Bike zabrania publikowania ich jako samodzielnego zbioru ---
+data/raw/*
+data/interim/*
+data/processed/*
+data/external/*
+data/smoke_*/
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+!data/external/.gitkeep
+*.zip
+*.7z
+*.parquet
+
+# --- artefakty generowane (odtwarzane poleceniem make / tasks.ps1) ---
+reports_smoke/
+reports_reproduction/
+models_reproduction/
+models/candidates/
+logs/*
+!logs/.gitkeep
+*.log
+
+# --- środowisko, narzędzia i pamięć podręczna ---
+.venv/
+venv/
+env/
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# --- pliki systemowe i robocze ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+Untitled*.ipynb
+
+# --- jednorazowe skrypty pomocnicze i notatki robocze (zostają na dysku, ale nie trafiają do repozytorium) ---
+/apply_ssl_fix.py
+/strip_cell_markers.py
+/terminal.txt
+/szablon_prezki.txt

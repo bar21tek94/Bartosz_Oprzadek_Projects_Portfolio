@@ -1,0 +1,150 @@
+{
+  "created_utc": "2026-11-29T14:36:25Z",
+  "thresholds": {
+    "ks_stat_threshold": 0.1,
+    "strong_ks_stat_threshold": 0.25,
+    "ks_p_threshold": 0.01,
+    "min_flagged_features": 3,
+    "performance": {
+      "max_standardized_mae_increase": 0.25,
+      "min_improvement_vs_baseline_pct": 10
+    },
+    "retrain_after_consecutive_alert_months": 2
+  },
+  "reference_performance": {
+    "mae": 3.2287,
+    "mean_demand": 10.850137362637362,
+    "relative_mae": 0.29757226955652055,
+    "standardized_mae": 0.9801895667253033
+  },
+  "null_check_ks_two_random_halves": 0.0031,
+  "months": [
+    {
+      "month": "2025-07",
+      "drifting_features": [
+        "roll_mean_168",
+        "temp_lag1",
+        "temp_mean_24h",
+        "wind_lag1"
+      ],
+      "strong_drift_features": [
+        "temp_mean_24h"
+      ],
+      "drift_attention": true,
+      "drift_alarm": false,
+      "relative_mae": 0.2864,
+      "standardized_mae": 1.0071,
+      "improvement_vs_baseline_pct": 18.05,
+      "performance_alert": false,
+      "status": "uwaga",
+      "alert": false
+    },
+    {
+      "month": "2025-08",
+      "drifting_features": [
+        "roll_mean_24",
+        "roll_mean_168",
+        "temp_mean_24h",
+        "precip_sum_24h",
+        "wind_lag1"
+      ],
+      "strong_drift_features": [
+        "precip_sum_24h",
+        "wind_lag1"
+      ],
+      "drift_attention": true,
+      "drift_alarm": false,
+      "relative_mae": 0.2819,
+      "standardized_mae": 1.003,
+      "improvement_vs_baseline_pct": 12.82,
+      "performance_alert": false,
+      "status": "uwaga",
+      "alert": false
+    },
+    {
+      "month": "2025-09",
+      "drifting_features": [
+        "temp_lag1",
+        "temp_mean_24h",
+        "precip_sum_24h",
+        "wind_lag1"
+      ],
+      "strong_drift_features": [
+        "temp_mean_24h",
+        "wind_lag1"
+      ],
+      "drift_attention": true,
+      "drift_alarm": false,
+      "relative_mae": 0.2622,
+      "standardized_mae": 0.9685,
+      "improvement_vs_baseline_pct": 21.41,
+      "performance_alert": false,
+      "status": "uwaga",
+      "alert": false
+    },
+    {
+      "month": "2025-10",
+      "drifting_features": [
+        "roll_mean_24",
+        "roll_mean_168",
+        "level_ratio_24_168",
+        "temp_lag1",
+        "temp_mean_24h",
+        "precip_sum_24h",
+        "wind_lag1"
+      ],
+      "strong_drift_features": [],
+      "drift_attention": true,
+      "drift_alarm": false,
+      "relative_mae": 0.2734,
+      "standardized_mae": 0.9399,
+      "improvement_vs_baseline_pct": 27.58,
+      "performance_alert": false,
+      "status": "uwaga",
+      "alert": false
+    },
+    {
+      "month": "2025-11",
+      "drifting_features": [
+        "roll_mean_24",
+        "roll_mean_168",
+        "temp_lag1",
+        "temp_mean_24h",
+        "precip_sum_24h",
+        "wind_lag1"
+      ],
+      "strong_drift_features": [],
+      "drift_attention": true,
+      "drift_alarm": false,
+      "relative_mae": 0.3152,
+      "standardized_mae": 0.9355,
+      "improvement_vs_baseline_pct": 35.82,
+      "performance_alert": false,
+      "status": "uwaga",
+      "alert": false
+    },
+    {
+      "month": "2025-12",
+      "drifting_features": [
+        "roll_mean_168",
+        "temp_lag1",
+        "temp_mean_24h",
+        "precip_sum_24h",
+        "wind_lag1"
+      ],
+      "strong_drift_features": [
+        "temp_mean_24h"
+      ],
+      "drift_attention": true,
+      "drift_alarm": false,
+      "relative_mae": 0.372,
+      "standardized_mae": 0.8575,
+      "improvement_vs_baseline_pct": 39.85,
+      "performance_alert": false,
+      "status": "uwaga",
+      "alert": false
+    }
+  ],
+  "recommendation": "watch",
+  "plan": null
+}

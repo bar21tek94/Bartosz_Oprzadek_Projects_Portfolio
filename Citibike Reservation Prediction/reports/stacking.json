@@ -1,0 +1,59 @@
+{
+  "created_utc": "2026-11-16T11:40:59Z",
+  "meta_model": "nieujemna regresja liniowa bez wyrazu wolnego",
+  "weights": {
+    "poisson_glm": 0.2366,
+    "lightgbm": 0.5687,
+    "mlp": 0.2536
+  },
+  "oof_rows": 658500,
+  "oof_mae": {
+    "poisson_glm": 2.7254,
+    "lightgbm": 2.6171,
+    "mlp": 2.8672,
+    "stacking": 2.5905
+  },
+  "valid": {
+    "poisson_glm": {
+      "mae": 3.4526,
+      "rmse": 5.2153,
+      "bias": 0.1964,
+      "poisson_deviance": 2.1088,
+      "n": 327600
+    },
+    "lightgbm": {
+      "mae": 3.2287,
+      "rmse": 4.9116,
+      "bias": -0.1674,
+      "poisson_deviance": 1.8686,
+      "n": 327600
+    },
+    "mlp": {
+      "mae": 3.3112,
+      "rmse": 5.0423,
+      "bias": -0.1858,
+      "poisson_deviance": 1.98,
+      "n": 327600
+    },
+    "stacking": {
+      "mae": 3.2945,
+      "rmse": 4.9159,
+      "bias": 0.5431,
+      "poisson_deviance": 1.8879,
+      "n": 327600
+    }
+  },
+  "best_single_model": "lightgbm",
+  "improvement_vs_best_single_pct": -2.04,
+  "improvement_vs_baseline_pct": 25.6,
+  "rule": {
+    "tie_tolerance": 0.01,
+    "complexity_order": [
+      "poisson_glm",
+      "lightgbm",
+      "mlp",
+      "stacking"
+    ]
+  },
+  "selected_final": "lightgbm"
+}

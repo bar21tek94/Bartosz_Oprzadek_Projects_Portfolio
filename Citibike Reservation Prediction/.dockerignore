@@ -1,0 +1,17 @@
+# dane (zakaz publikacji, a obraz ich nie potrzebuje), raporty, notatniki i testy nie należą do obrazu
+data/
+reports/
+reports_smoke/
+logs/
+notebooks/
+tests/
+docs/
+.git/
+.idea/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.ipynb
+.env
